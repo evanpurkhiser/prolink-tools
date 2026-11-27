@@ -518,8 +518,8 @@ importers:
         specifier: ^4.0.4
         version: 4.0.4
       '@evanpurkhiser/oxc-config':
-        specifier: ^0.16.0
-        version: 0.16.0(oxlint@1.62.0)
+        specifier: ^0.20.0
+        version: 0.20.0(oxlint@1.62.0)
       '@types/history':
         specifier: ^4.7.11
         version: 4.7.11
@@ -1318,8 +1318,8 @@ packages:
   '@emotion/weak-memoize@0.2.5':
     resolution: {integrity: sha512-6U71C2Wp7r5XtFtQzYrW5iKFT67OixrSxjI4MptCHzdSVlgabczzqLe0ZSgnub/5Kp4hSbpDB1tMytZY9pwxxA==}
 
-  '@evanpurkhiser/oxc-config@0.16.0':
-    resolution: {integrity: sha512-FGJRko0Y/XvXrhSQLwRB3Cfd7tz6niEosLWUECtRtzCKojvRd9o4CprXfultUPab0/9PzKX2gEf+3X/IMZieTQ==}
+  '@evanpurkhiser/oxc-config@0.20.0':
+    resolution: {integrity: sha512-Kv3zwc8riKE2YwarvKcUuz+7aHw51fZS6/dyCaUFFWk/UAKm/c5MqgDNCo1Z2TsecXnYdZqdGbcI20D1PBlH3Q==}
     peerDependencies:
       oxlint: '>=1.56.0'
 
@@ -8365,7 +8365,7 @@ snapshots:
 
   '@emotion/weak-memoize@0.2.5': {}
 
-  '@evanpurkhiser/oxc-config@0.16.0(oxlint@1.62.0)':
+  '@evanpurkhiser/oxc-config@0.20.0(oxlint@1.62.0)':
     dependencies:
       oxlint: 1.62.0
 
