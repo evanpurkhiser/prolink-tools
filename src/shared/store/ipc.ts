@@ -91,6 +91,23 @@ function getAtPath(obj: any, path: string) {
   return target;
 }
 
+function applyArrayChange(
+  target: unknown[],
+  change: IArrayDidChange,
+  getNewValue: (value?: any) => any,
+) {
+  if (change.type === 'update') {
+    set(change.index, getNewValue());
+    return true;
+  }
+  if (change.type === 'splice') {
+    target.splice(change.index, change.removedCount, ...change.added.map(getNewValue));
+    return true;
+  }
+
+  return false;
+}
+
 /**
  * Apply serialized change objects to a store
  */
@@ -142,21 +159,8 @@ export const applyChanges = action(
       return;
     }
 
-    // Update arrays
-    if (isObservableArray(target)) {
-      if (arrChange.type === 'update') {
-        set(arrChange.index, getNewValue());
-        return;
-      }
-      if (arrChange.type === 'splice') {
-        // TODO This needs deserialization toooooo
-        target.splice(
-          arrChange.index,
-          arrChange.removedCount,
-          ...arrChange.added.map(getNewValue),
-        );
-        return;
-      }
+    if (isObservableArray(target) && applyArrayChange(target, arrChange, getNewValue)) {
+      return;
     }
 
     if (objChange.type === 'add' || objChange.type === 'update') {
@@ -234,31 +238,20 @@ export const observeStore = ({
       anyChange.newValue = serializer(anyChange.newValue);
     }
 
-    // We do the same thing for spliced values in an arrays, which are handled
-    // slightly differently
-    if (Object.hasOwn(anyChange, 'added') && anyChange.added.length > 0) {
-      // mark the direct serializer class name for the value if we can
-      serializedChange.serializerModel = anyChange.added[0]?.constructor?.name;
+    for (const field of ['added', 'removed'] as const) {
+      if (!Object.hasOwn(anyChange, field) || anyChange[field].length === 0) {
+        continue;
+      }
+
+      const valueClass = anyChange[field][0]?.constructor;
+      serializedChange.serializerModel = valueClass?.name;
 
       const parentClass = getAtPath(target, path)?.constructor;
-      const serializer = anyChange.added[0]?.constructor?.serializeInfo
+      const serializer = valueClass?.serializeInfo
         ? serialize
         : (parentClass?.serializeInfo?.props?.[anyChange.name]?.serializer ?? toJS);
 
-      anyChange.added = anyChange.added.map((v: any) => serializer(v));
-    }
-
-    // XXX: Duplicated remove code from above. Maybe this should be refactored
-    if (Object.hasOwn(anyChange, 'removed') && anyChange.removed.length > 0) {
-      // mark the direct serializer class name for the value if we can
-      serializedChange.serializerModel = anyChange.removed[0]?.constructor?.name;
-
-      const parentClass = getAtPath(target, path)?.constructor;
-      const serializer = anyChange.removed[0]?.constructor?.serializeInfo
-        ? serialize
-        : (parentClass?.serializeInfo?.props?.[anyChange.name]?.serializer ?? toJS);
-
-      anyChange.removed = anyChange.removed.map((v: any) => serializer(v));
+      anyChange[field] = anyChange[field].map((value: any) => serializer(value));
     }
 
     handlers.forEach(handler => handler(serializedChange));

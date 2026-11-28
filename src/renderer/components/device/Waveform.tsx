@@ -23,6 +23,27 @@ function makeTrackLine(width: number, height: number) {
   return offscreen;
 }
 
+function animateWaveform(draw: () => void, advance: (milliseconds: number) => void) {
+  let previous = 0;
+  let stopped = false;
+
+  function frame(timestamp: DOMHighResTimeStamp) {
+    draw();
+    advance(timestamp - (previous || timestamp));
+    previous = timestamp;
+
+    if (!stopped) {
+      window.requestAnimationFrame(frame);
+    }
+  }
+
+  window.requestAnimationFrame(frame);
+
+  return () => {
+    stopped = true;
+  };
+}
+
 function drawScrollingWaveform(
   store: AppStore,
   deviceId: DeviceID,
@@ -117,41 +138,26 @@ function drawScrollingWaveform(
     posX = Math.round(((timeOffset / 1000) * 150) / zoom) - xOffset;
   });
 
-  // const lastPosX = -1;
-  let lastTs = 0;
-
-  let stop = false;
-
-  const doDrawing = (ts: DOMHighResTimeStamp) => {
-    ctx.clearRect(0, 0, width, height);
-    ctx.drawImage(trackLine, 0, 0, width, height);
-    ctx.drawImage(offscreen, posX * -1, 0);
-
-    if (lastTs === 0) {
-      lastTs = ts;
-    }
-
-    if (
-      playState === CDJStatus.PlayState.Playing ||
-      playState === CDJStatus.PlayState.Cuing
-    ) {
-      // milliseconds since last draw, convert to seconds, 150 pixels per second.
-      posX += ((ts - lastTs) / 1000) * 150;
-    }
-
-    lastTs = ts;
-
-    if (!stop) {
-      window.requestAnimationFrame(doDrawing);
-    }
-  };
-
-  window.requestAnimationFrame(doDrawing);
+  const stopAnimation = animateWaveform(
+    () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(trackLine, 0, 0, width, height);
+      ctx.drawImage(offscreen, posX * -1, 0);
+    },
+    elapsed => {
+      if (
+        playState === CDJStatus.PlayState.Playing ||
+        playState === CDJStatus.PlayState.Cuing
+      ) {
+        posX += (elapsed / 1000) * 150;
+      }
+    },
+  );
 
   return () => {
     beatDisposer();
     trackChangeDisposer();
-    stop = true;
+    stopAnimation();
   };
 }
 

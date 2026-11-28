@@ -114,17 +114,7 @@ const createWindow = () => {
   return win;
 };
 
-app.on('ready', async () => {
-  await loadMainConfig(mainStore);
-  observerAndPersistConfig(mainStore);
-  mainStore.config.ensureDefaults();
-  runConfigMigrations(mainStore);
-
-  createWindow();
-
-  const [register] = observeStore({target: mainStore});
-  registerMainIpc(mainStore, register);
-
+async function startNetwork() {
   let network: ProlinkNetwork;
 
   // Open connections to the network
@@ -153,6 +143,25 @@ app.on('ready', async () => {
   await network.autoconfigFromPeers();
   network.connect();
   mainStore.markNetworkState(network.state);
+
+  return network;
+}
+
+app.on('ready', async () => {
+  await loadMainConfig(mainStore);
+  observerAndPersistConfig(mainStore);
+  mainStore.config.ensureDefaults();
+  runConfigMigrations(mainStore);
+
+  createWindow();
+
+  const [register] = observeStore({target: mainStore});
+  registerMainIpc(mainStore, register);
+
+  const network = await startNetwork();
+  if (!network) {
+    return;
+  }
 
   // Start overlay http / websocket server.
   //
