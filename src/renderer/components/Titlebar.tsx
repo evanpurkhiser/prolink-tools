@@ -12,9 +12,9 @@ import withStore from 'src/utils/withStore';
 import ActionButton from './ActionButton';
 import NetworkStatus from './NetworkStatus';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const Toolbar = ({store}: Props) => {
   const latestRelease = useRelease();

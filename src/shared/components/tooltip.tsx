@@ -17,7 +17,7 @@ export const OPEN_DELAY = 50;
  */
 const CLOSE_DELAY = 50;
 
-type Props = {
+interface Props {
   /**
    * Position for the tooltip.
    *
@@ -58,7 +58,7 @@ type Props = {
    * Should be set to true if tooltip contains unisolated data (eg. dates)
    */
   className?: string;
-};
+}
 
 /**
  * Used to compute the transform origin to give the scale-down micro-animation

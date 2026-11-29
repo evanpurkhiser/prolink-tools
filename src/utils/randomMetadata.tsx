@@ -13,9 +13,9 @@ export async function fetchRandomArtwork() {
   }
 }
 
-type Options = {
+interface Options {
   artwork?: boolean;
-};
+}
 
 export async function makeRandomTrack({artwork}: Options = {}) {
   const metadata = exampleMetadata[Math.floor(Math.random() * exampleMetadata.length)];

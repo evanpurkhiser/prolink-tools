@@ -37,17 +37,17 @@ function initClientStore(client: ApiExternalServerSocket, store: AppStore) {
   client.emit('store-init', serializedStore);
 }
 
-type HandshakeData = {
+interface HandshakeData {
   /**
    * The API version from LATEST_API_VERSION
    */
   version: number;
-};
+}
 
-type HandshakeReply = {
+interface HandshakeReply {
   data: HandshakeData;
   reply: (data: AppHandshake) => void;
-};
+}
 
 /**
  * Older clients don't do the handshake. This is how long we will wait before

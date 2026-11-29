@@ -1,10 +1,10 @@
 import styled from '@emotion/styled';
 import type {Device} from 'prolink-connect/lib/types';
 
-type Props = {
+interface Props {
   device: Device;
   className?: string;
-};
+}
 
 const DeviceInfo = ({device, className}: Props) => (
   <div className={className}>

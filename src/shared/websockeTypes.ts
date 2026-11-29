@@ -11,7 +11,7 @@ type NoEvents = Record<string, never>;
 /**
  * Events used to communicate store changes
  */
-type StoreUpdateEvents = {
+interface StoreUpdateEvents {
   /**
    * Initialize the AppStore in the API server
    */
@@ -21,14 +21,14 @@ type StoreUpdateEvents = {
    * change
    */
   'store-update': (update: SerializedChange, done?: () => void) => void;
-};
+}
 
 /**
  * Events used to update the ConfigStore
  */
-type ConfigUpdateEvents = {
+interface ConfigUpdateEvents {
   'config-update': (change: SerializedChange) => void;
-};
+}
 
 /**
  * Events specific to App <-> API communication
@@ -47,18 +47,18 @@ type AppApiEvents = StoreUpdateEvents & {
 /**
  * Events specific to API <-> External
  */
-type AppApiHandlers = {
+interface AppApiHandlers {
   'oauth:authorize': (
     provider: OAuthProvider,
     code: string,
     result: (opts: {error: string | null}) => void,
   ) => void;
-};
+}
 
 /**
  * Events emitted from the control API server socket
  */
-type ApiControlEvents = {
+interface ApiControlEvents {
   /**
    * Initialize the ApiStore on an external client
    */
@@ -67,12 +67,12 @@ type ApiControlEvents = {
    * Updates the ApiStore representation on the external client
    */
   'api-store-update': (update: SerializedChange) => void;
-};
+}
 
 /**
  * Events received on the control API server socket
  */
-type ApiControlHandlers = {
+interface ApiControlHandlers {
   /**
    * Resolves an appKey given an overlayKey
    */
@@ -80,7 +80,7 @@ type ApiControlHandlers = {
     overlayKey: string,
     respond: (appKey: string) => void,
   ) => void;
-};
+}
 
 /**
  * A note on how to read these types...

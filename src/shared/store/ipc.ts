@@ -28,7 +28,7 @@ type ValueChange = Omit<
   'object' | 'oldValue'
 >;
 
-export type SerializedChange = {
+export interface SerializedChange {
   /**
    * The path to the object within the store that has changed. Separated by `/`.
    * Numeric map keys are string which is a limitation of mobx-utils/deepObserve
@@ -41,7 +41,7 @@ export type SerializedChange = {
   change: ValueChange;
 
   serializerModel?: string;
-};
+}
 
 /**
  * Serializr allows us to easily serialize and deserialize our _entire_ store,
@@ -169,7 +169,7 @@ export const applyChanges = action(
   },
 );
 
-type ObserverStoreOpts = {
+interface ObserverStoreOpts {
   /**
    * The target observable to observer. If not specified the entire store will be
    * observed.
@@ -179,7 +179,7 @@ type ObserverStoreOpts = {
    * A handler to initially register
    */
   handler?: changeHandler;
-};
+}
 
 type changeHandler = (change: SerializedChange) => void;
 

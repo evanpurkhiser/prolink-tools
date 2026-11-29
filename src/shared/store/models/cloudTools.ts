@@ -11,7 +11,7 @@ import {rawJsSerialize} from '../utils';
 /**
  * When the app initiates an OAuth flow, this is the storated state
  */
-type OAuthState = {
+interface OAuthState {
   /**
    * The name of the OAuth provider
    */
@@ -25,7 +25,7 @@ type OAuthState = {
    * the AppStore. The client app does not know client ID values to OAuth with.
    */
   redirectUrl?: string;
-};
+}
 
 export class CloudApiState {
   @serializable

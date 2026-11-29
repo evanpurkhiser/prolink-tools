@@ -1,6 +1,6 @@
-type Props = {
+interface Props {
   size?: number;
-};
+}
 
 export const AppleLogo = ({size = 22}: Props) => (
   <svg

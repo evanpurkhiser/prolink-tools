@@ -1,13 +1,13 @@
 import type {AppStore} from 'src/shared/store';
 
-type Control = {
+interface Control {
   /**
    * The number of times the action has ran up until this execution
    */
   run: number;
-};
+}
 
-type Action = {
+interface Action {
   /**
    * How long (in ms) until the action is executed
    */
@@ -22,11 +22,11 @@ type Action = {
    * The action to execute
    */
   fn?: (store: AppStore, ctl: Control) => void | Promise<any>;
-};
+}
 
-type Status = {
+interface Status {
   running: boolean;
-};
+}
 
 class Routine {
   nextAction = 0;

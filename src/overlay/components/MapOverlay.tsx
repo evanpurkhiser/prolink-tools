@@ -5,10 +5,10 @@ import {registeredOverlays} from 'overlay';
 import NotFound from 'overlay/components/NotFound';
 import type {AppStore} from 'src/shared/store';
 
-type Props = {
+interface Props {
   store: AppStore;
   overlayKey: string;
-};
+}
 
 const MapOverlay: React.FC<Props> = observer(({store, overlayKey}) => {
   if (!store.isInitialized) {

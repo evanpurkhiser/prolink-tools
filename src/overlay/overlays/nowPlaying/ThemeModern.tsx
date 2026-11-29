@@ -161,10 +161,10 @@ Attributes.defaultProps = {
   className: 'metadata-attributes',
 };
 
-type IconProps = {
+interface IconProps {
   icon: React.ComponentType<React.ComponentProps<typeof Disc>>;
   className?: string;
-};
+}
 
 const Icon = styled((p: IconProps) => <p.icon className={p.className} size="1em" />)`
   margin-right: 0.25em;

@@ -14,9 +14,9 @@ import withStore from 'src/utils/withStore';
 import EmptyState from './EmptyState';
 import Example from './Example';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const OverlayList = observer(({store}: Props) =>
   store.config.overlays.length === 0 ? (
@@ -32,10 +32,10 @@ const OverlayList = observer(({store}: Props) =>
   ),
 );
 
-type EntryProps = {
+interface EntryProps {
   store: AppStore;
   index: number;
-};
+}
 
 const OverlayEntry = observer(({store, index}: EntryProps) => {
   const instance = store.config.overlays[index];
@@ -64,10 +64,10 @@ const OverlayEntry = observer(({store, index}: EntryProps) => {
   );
 });
 
-type UrlProps = {
+interface UrlProps {
   instance: OverlayInstance;
   cloudEnabled: boolean;
-};
+}
 
 const OverlayUrl = ({instance, cloudEnabled}: UrlProps) => {
   const url = cloudEnabled

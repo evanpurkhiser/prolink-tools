@@ -22,9 +22,9 @@ import IconRekordbox from 'ui/icons/rekordbox';
 
 const sortById = (a: DeviceStore, b: DeviceStore) => a.device.id - b.device.id;
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const Devices = observer(({store}: Props) => {
   const deviceList = [...store.devices.values()];

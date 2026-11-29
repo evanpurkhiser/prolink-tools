@@ -4,7 +4,7 @@ import type {PlayedTrack} from 'src/shared/store';
 
 import {makeRandomTrack} from './randomMetadata';
 
-type Options = {
+interface Options {
   /**
    * Should we continue to produce random history data
    */
@@ -17,7 +17,7 @@ type Options = {
    * Time between adding new history items, in milliseconds.
    */
   updateInterval: number;
-};
+}
 
 /**
  * Generates a random track history from a random music metadata API + random

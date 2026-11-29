@@ -11,12 +11,12 @@ import withStore from 'src/utils/withStore';
 
 import HelpButton from './HelpButton';
 
-type NavItem = {
+interface NavItem {
   name: string;
   path: string;
   icon: Icon;
   enabled?: (store: AppStore) => boolean;
-};
+}
 
 const items: NavItem[] = [
   {name: 'Device Status', path: '/status', icon: Activity},
@@ -30,9 +30,9 @@ const items: NavItem[] = [
   {name: 'Settings', path: '/settings', icon: Settings},
 ];
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const Navigation = observer(({store}: Props) => {
   const location = useLocation();

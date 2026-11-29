@@ -12,10 +12,10 @@ import withStore from 'src/utils/withStore';
 
 import Example from './Example';
 
-type EntryProps = {
+interface EntryProps {
   overlay: OverlayDescriptor;
   onAdd: () => void;
-};
+}
 
 const OverlayEntry: React.FC<EntryProps> = ({overlay, onAdd}) => (
   <EntryContainer>
@@ -31,10 +31,10 @@ const OverlayEntry: React.FC<EntryProps> = ({overlay, onAdd}) => (
   </EntryContainer>
 );
 
-type ListProps = {
+interface ListProps {
   onAdded: (instance: OverlayInstance) => void;
   store: AppStore;
-};
+}
 
 const AvailableOverlays: React.FC<ListProps> = ({onAdded, store}) => (
   <Container>

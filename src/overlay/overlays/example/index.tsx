@@ -2,12 +2,12 @@ import {observer} from 'mobx-react';
 
 import type {OverlayDescriptor} from 'src/overlay';
 
-type Config = {
+interface Config {
   /**
    * Should the overlay do something
    */
   someOption: boolean;
-};
+}
 
 const Overlay: React.FC<{config: Config}> = observer(() => (
   <div>This is an example overaly for reference</div>
@@ -21,10 +21,10 @@ const Example: React.FC<{config?: Config}> = () => (
   <div>This is an example of the overlay</div>
 );
 
-export type ExampleOverlay = {
+export interface ExampleOverlay {
   type: 'example';
   config: Config;
-};
+}
 
 const descriptor: OverlayDescriptor<ExampleOverlay> = {
   type: 'example',

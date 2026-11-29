@@ -10,10 +10,10 @@ import Loading from 'src/shared/components/Loading';
 import type {AppStore} from 'src/shared/store';
 import type {ApiExternalClientSocket} from 'src/shared/websockeTypes';
 
-type Props = {
+interface Props {
   store: AppStore;
   appSocket: ApiExternalClientSocket;
-};
+}
 
 export const OAuthConnect = observer(({store}: Props) => {
   const redirectUrl = store.cloudApiState.oauthState?.redirectUrl;

@@ -4,13 +4,13 @@ import {createAppStore} from 'src/shared/store';
 import {StoreContext} from 'src/shared/store/context';
 import type Routine from 'src/website/demo/routine';
 
-type Props = {
+interface Props {
   /**
    * The Routine object to execute within the demo store context
    */
   demoRoutine: Routine;
   children: React.ReactNode;
-};
+}
 
 const DemoContext = ({demoRoutine, children}: Props) => {
   const [demoStore] = useState(createAppStore());

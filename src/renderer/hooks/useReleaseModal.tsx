@@ -16,9 +16,9 @@ import useModal from 'src/utils/useModal';
 
 import ActionButton from '../components/ActionButton';
 
-type Options = {
+interface Options {
   hideUnreleased?: boolean;
-};
+}
 
 const Heading = styled('header')`
   margin: 0.5rem -1rem;
@@ -205,9 +205,9 @@ function renderChangelog(changelogMd: string, {hideUnreleased = false}: Options 
 
 type Props = ModalProps & Options;
 
-type InitOptions = {
+interface InitOptions {
   latestRelease: LatestRelease;
-};
+}
 
 const ReleaseModalContent = ({
   Modal,

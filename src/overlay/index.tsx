@@ -2,10 +2,10 @@ import nowPlaying from './overlays/nowPlaying';
 
 type OverlayType = (typeof registeredOverlays)[number]['type'];
 
-type OverlayMeta = {
+interface OverlayMeta {
   type: string;
   config: any;
-};
+}
 
 type OverlayConfigMap = {
   [K in OverlayType]: (typeof registeredOverlays)[number] & {type: K};
@@ -14,7 +14,7 @@ type OverlayConfigMap = {
 /**
  * Defines an available overlays.
  */
-export type OverlayDescriptor<T extends OverlayMeta = any> = {
+export interface OverlayDescriptor<T extends OverlayMeta = any> {
   /**
    * the type is the unique key for the overlay
    */
@@ -41,12 +41,12 @@ export type OverlayDescriptor<T extends OverlayMeta = any> = {
    * Renders the settings UI for the overlay component
    */
   configInterface: React.ComponentType<{config: T['config']}>;
-};
+}
 
 /**
  * Represents a configurable instance of an overlay.
  */
-export type OverlayInstance<T extends OverlayType = any> = {
+export interface OverlayInstance<T extends OverlayType = any> {
   type: T;
   /**
    * The unique key for this overlay. This will be used to route to the overlay
@@ -57,7 +57,7 @@ export type OverlayInstance<T extends OverlayType = any> = {
    * The users configuration of instance of the overlay
    */
   config: OverlayConfigMap[T];
-};
+}
 
 /**
  * Contains the list of available overlays.

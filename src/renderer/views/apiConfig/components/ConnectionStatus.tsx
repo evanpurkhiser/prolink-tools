@@ -4,9 +4,9 @@ import {observer} from 'mobx-react';
 import type {AppStore} from 'src/shared/store';
 import withStore from 'src/utils/withStore';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const ConnectionStatus = withStore(
   observer(({store}: Props) => (
