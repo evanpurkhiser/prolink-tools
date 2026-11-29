@@ -12,11 +12,11 @@ import {observer} from 'mobx-react';
 
 import type {NowPlayingConfig} from '.';
 
-type Props = {
+interface Props {
   config: NowPlayingConfig;
   defaultColors: Record<string, string>;
   trimPrefix?: string;
-};
+}
 
 const ColorConfig = observer(({config, defaultColors, trimPrefix}: Props) => (
   <Container>
@@ -36,14 +36,14 @@ const ColorConfig = observer(({config, defaultColors, trimPrefix}: Props) => (
   </Container>
 ));
 
-type ColorProps = {
+interface ColorProps {
   name: string;
   color: string;
   defaultColor: string;
   trimPrefix?: string;
   onChange: (color: string) => void;
   onReset: () => void;
-};
+}
 
 const rgba = (color: ColorResult) =>
   `rgba(${color.rgb.r}, ${color.rgb.g}, ${color.rgb.b}, ${color.rgb.a})`;

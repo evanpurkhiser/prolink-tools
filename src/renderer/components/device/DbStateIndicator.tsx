@@ -6,10 +6,10 @@ import type {AppStore} from 'src/shared/store';
 import withStore from 'src/utils/withStore';
 import ProgressRing from 'ui/components/ProgressRing';
 
-type Props = {
+interface Props {
   store: AppStore;
   deviceId: number;
-};
+}
 
 const DbStateIndicator = observer(({store, deviceId}: Props) => {
   const deviceStore = store.devices.get(deviceId);

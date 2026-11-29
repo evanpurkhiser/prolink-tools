@@ -4,9 +4,9 @@ import {registeredOverlays} from 'src/overlay';
 import type {AppStore} from 'src/shared/store';
 import withStore from 'src/utils/withStore';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 export const ExampleOverlay = withStore(
   observer(({store}: Props) => {

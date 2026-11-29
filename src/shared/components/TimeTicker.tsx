@@ -1,9 +1,9 @@
 import React from 'react';
 
-type Props = {
+interface Props {
   randomRange: [number, number];
   children: () => React.ReactNode;
-};
+}
 
 class TimeTicker extends React.Component<Props> {
   ticker = 0;

@@ -6,7 +6,7 @@ import {useClickAway, useKey} from 'react-use';
 import styled from '@emotion/styled';
 import {AnimatePresence, motion} from 'framer-motion';
 
-type Options = {
+interface Options {
   /**
    * Does clicking outside of the modal close it?
    *
@@ -23,12 +23,12 @@ type Options = {
    * Show a close button on the modal
    */
   withCloseButton?: boolean;
-};
+}
 
-export type ModalProps = {
+export interface ModalProps {
   Modal: React.ComponentType<React.ComponentProps<typeof motion.div>>;
   closeModal: () => void;
-};
+}
 
 type Content<P> = React.ComponentType<ModalProps & P>;
 

@@ -155,10 +155,10 @@ function drawScrollingWaveform(
   };
 }
 
-type Props = {
+interface Props {
   store: AppStore;
   deviceId: DeviceID;
-};
+}
 
 const Waveform = ({store, deviceId}: Props) => {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);

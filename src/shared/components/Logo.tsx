@@ -1,6 +1,6 @@
-type Props = {
+interface Props {
   size: number;
-};
+}
 
 const Logo = ({size}: Props) => (
   <svg

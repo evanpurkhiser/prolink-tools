@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 
-type Props = {
+interface Props {
   priority?: 'good' | 'ok' | 'critical';
-};
+}
 
 const Tag = styled('div')<Props>`
   display: flex;

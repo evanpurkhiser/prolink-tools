@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 
-type Props = {
+interface Props {
   controlSize?: 'sm' | 'md';
-};
+}
 
 const Radio = styled('input')<Props>`
   margin: 0;

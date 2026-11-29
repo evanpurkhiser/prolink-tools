@@ -4,7 +4,7 @@ import {deepObserve} from 'mobx-utils';
 
 import {StoreContext} from 'src/shared/store/context';
 
-type Options = {
+interface Options {
   /**
    * The paths in the device object to watch for activity.
    */
@@ -18,7 +18,7 @@ type Options = {
    * 300ms.
    */
   blipTime?: number;
-};
+}
 
 function useStoreActivity({targetTest, valueTest, blipTime}: Options) {
   const store = useContext(StoreContext);

@@ -9,9 +9,9 @@ import withStore from 'src/utils/withStore';
 
 import ConnectionStatus from './components/ConnectionStatus';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const ApiConfig = observer(({store}: Props) => {
   const url = `${apiBaseUrl}/now-playing/${store.appKey}`;

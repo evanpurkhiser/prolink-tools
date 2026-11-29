@@ -28,18 +28,18 @@ const themes = {
 
 type Theme = keyof typeof themes;
 
-type TaggedNowPlaying = {
+interface TaggedNowPlaying {
   type: 'nowPlaying';
   config: NowPlayingConfig;
-};
+}
 
-export type ThemeComponentProps = {
+export interface ThemeComponentProps {
   appConfig: AppConfig;
   config: NowPlayingConfig;
   history: PlayedTrack[];
-};
+}
 
-export type NowPlayingConfig = {
+export interface NowPlayingConfig {
   /**
    * The selected theme to use
    */
@@ -76,9 +76,9 @@ export type NowPlayingConfig = {
    * When demo mode is enabled, the live overlay will _always_ show demo data
    */
   demoMode?: boolean;
-};
+}
 
-export type ThemeDescriptor = {
+export interface ThemeDescriptor {
   /**
    * The display name of the theme
    */
@@ -95,13 +95,13 @@ export type ThemeDescriptor = {
    * Enabled settings for this theme
    */
   enabledConfigs: Array<Exclude<keyof NowPlayingConfig, 'theme'>>;
-};
+}
 
-type ExampleProps = {
+interface ExampleProps {
   store: AppStore;
   config?: NowPlayingConfig;
   hideControls?: boolean;
-};
+}
 
 const Example: React.FC<ExampleProps> = observer(({store, config, hideControls}) => {
   const {liveSet} = store.mixstatus;
@@ -159,10 +159,10 @@ const EmptyExample = styled('div')`
   }
 `;
 
-type OverlayProps = {
+interface OverlayProps {
   config: NowPlayingConfig;
   store: AppStore;
-};
+}
 
 const NowPlayingOverlay: React.FC<OverlayProps> = observer(({store, config}) => {
   const Overlay = themes[config.theme].component;

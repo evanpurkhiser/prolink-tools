@@ -1,7 +1,7 @@
 import {keyframes} from '@emotion/react';
 import styled from '@emotion/styled';
 
-type Props = {
+interface Props {
   /**
    * Display a message under the loader
    */
@@ -14,7 +14,7 @@ type Props = {
    * Size of the spinner
    */
   size?: string;
-};
+}
 
 const Loading = ({message, expand, ...props}: Props) => (
   <Wrapper expand={expand}>

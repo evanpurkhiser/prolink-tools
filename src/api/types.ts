@@ -30,7 +30,7 @@ export enum ConnectionState {
   Errored = 'errored',
 }
 
-export type AppHandshake = {
+export interface AppHandshake {
   connectionState: ConnectionState;
   /**
    * The git version running on the API server.
@@ -40,4 +40,4 @@ export type AppHandshake = {
    * A message meant for the app client
    */
   notice?: string;
-};
+}

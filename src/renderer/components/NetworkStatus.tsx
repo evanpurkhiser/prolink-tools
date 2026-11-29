@@ -12,9 +12,9 @@ const status = {
   [NetworkState.Failed]: {label: 'connection error'},
 };
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const NetworkStatus = observer(({store}: Props) => (
   <StatusIndicator state={store.networkState}>

@@ -2,9 +2,9 @@ import {Radio, ZapOff} from 'react-feather';
 
 import styled from '@emotion/styled';
 
-type Props = {
+interface Props {
   active: boolean;
-};
+}
 
 const LiveHistoryIndicator = ({active}: Props) => (
   <Container showingLiveHistory={active}>

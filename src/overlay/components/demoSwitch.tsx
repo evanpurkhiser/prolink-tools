@@ -5,9 +5,9 @@ import {observer} from 'mobx-react';
 
 import Checkbox from 'ui/components/form/Checkbox';
 
-type Props = {
+interface Props {
   config: {demoMode?: boolean};
-};
+}
 
 const DemoSwitch = observer(({config}: Props) => (
   <ThemeProvider theme={{active: '#fff'}}>

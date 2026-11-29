@@ -1,9 +1,9 @@
 import type {AppStore} from 'src/shared/store';
 import {StoreContext} from 'src/shared/store/context';
 
-type InjectedProps = {
+interface InjectedProps {
   store: AppStore;
-};
+}
 
 /**
  * HoC that provides the current Application Store from context

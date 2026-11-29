@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 
-type Props = {
+interface Props {
   controlSize?: 'sm' | 'md';
-};
+}
 
 const Checkbox = styled('input')<Props>`
   margin: 0;

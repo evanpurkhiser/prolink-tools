@@ -14,9 +14,9 @@ import InfoBox from 'ui/components/form/InfoBox';
 import Radio from 'ui/components/form/Radio';
 import Text from 'ui/components/form/Text';
 
-type Props = {
+interface Props {
   store: AppStore;
-};
+}
 
 const uiThemes = [
   {value: 'system', label: 'System'},

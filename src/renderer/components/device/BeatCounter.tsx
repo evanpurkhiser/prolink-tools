@@ -4,10 +4,10 @@ import {observer} from 'mobx-react';
 import type {AppStore} from 'src/shared/store';
 import withStore from 'src/utils/withStore';
 
-type Props = {
+interface Props {
   store: AppStore;
   deviceId: number;
-};
+}
 
 const BeatCounter = observer(({store, deviceId}: Props) => {
   const state = store.devices.get(deviceId)?.state;

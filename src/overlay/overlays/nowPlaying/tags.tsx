@@ -16,10 +16,10 @@ export const availableTags = [
 
 export type Tags = Array<(typeof availableTags)[number]>;
 
-export type TagConfig = {
+export interface TagConfig {
   icon: React.ComponentType<React.ComponentProps<typeof Disc>>;
   getter: (track: PlayedTrack['track']) => string | undefined;
-};
+}
 
 const makeTagConfig = <T extends {[name: string]: TagConfig}>(config: T) => config;
 

@@ -8,7 +8,9 @@ import Tooltip from 'src/shared/components/tooltip';
 import type {AppStore} from 'src/shared/store';
 import withStore from 'src/utils/withStore';
 
-type Props = {store: AppStore};
+interface Props {
+  store: AppStore;
+}
 
 const messages = {
   [ConnectionState.Offline]: 'Prolink Tools is not running',
