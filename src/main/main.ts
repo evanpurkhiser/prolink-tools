@@ -123,10 +123,7 @@ async function startNetwork() {
   } catch (e: unknown) {
     // Check if this is an EADDRINUSE error (port already in use)
     const isAddressInUse =
-      typeof e === 'object' &&
-      e !== null &&
-      'errno' in e &&
-      (e as {errno: string}).errno === 'EADDRINUSE';
+      typeof e === 'object' && e !== null && 'errno' in e && e.errno === 'EADDRINUSE';
 
     if (!isAddressInUse) {
       throw e;

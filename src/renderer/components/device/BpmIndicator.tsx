@@ -5,18 +5,17 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   pitch?: number;
 };
 
-const BpmIndicator = styled(({bpm, pitch, ...p}: Props) => (
-  <div {...p}>
-    <div>
-      {bpm !== null && bpm !== undefined ? (
-        (bpm + (bpm * (pitch ?? 0)) / 100).toFixed(1)
-      ) : (
-        <Blank />
-      )}
+const BpmIndicator = styled(({bpm, pitch, ...p}: Props) => {
+  const adjustedBpm =
+    bpm !== null && bpm !== undefined ? bpm + (bpm * (pitch ?? 0)) / 100 : null;
+
+  return (
+    <div {...p}>
+      <div>{adjustedBpm?.toFixed(1) ?? <Blank />}</div>
+      <div>{pitch?.toFixed(2) ?? <Blank />}</div>
     </div>
-    <div>{pitch?.toFixed(2) ?? <Blank />}</div>
-  </div>
-))`
+  );
+})`
   display: grid;
   grid-template-columns: auto auto;
   grid-gap: 0.25rem;

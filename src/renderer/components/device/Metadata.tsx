@@ -10,10 +10,12 @@ type Props = React.ComponentProps<typeof motion.div> & {
   deviceId: number;
 };
 
-const formatDuration = (duration: number) =>
-  `${Math.floor(duration / 60)
-    .toString()
-    .padStart(2, '0')}m ${(duration % 60).toString().padStart(2, '0')}s`;
+const formatDuration = (duration: number) => {
+  const minutes = Math.floor(duration / 60);
+  const seconds = duration % 60;
+
+  return `${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+};
 
 const Metadata = observer(({store, deviceId, ...props}: Props) => {
   const deviceStore = store.devices.get(deviceId);

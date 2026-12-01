@@ -70,7 +70,8 @@ export const registerWebsocketListener = (
 ) => {
   // XXX: work around type error...
   // see: https://github.com/socketio/socket.io/issues/3872
-  (ws as ApiAppServerSocket)
+  const socket = ws as ApiAppServerSocket;
+  socket
     .on('store-update', (change, done) => {
       applyConfigLockedChange(store, change, configLock);
       done?.();

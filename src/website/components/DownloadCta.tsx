@@ -49,7 +49,8 @@ const DownloadCta = (props: React.ComponentProps<typeof motion.div>) => {
 
   const {Icon, label} = PLATFORM[platform];
 
-  const otherPlatforms = (Object.keys(PLATFORM) as Platform[])
+  const platforms = Object.keys(PLATFORM) as Platform[];
+  const otherPlatforms = platforms
     .filter(p => p !== platform)
     .map(p => ({
       url: release?.assets?.find(asset => asset.name.includes(p))?.browser_download_url,
