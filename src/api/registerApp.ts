@@ -86,6 +86,19 @@ async function appHandshake(appSocket: ApiAppServerSocket) {
   return true;
 }
 
+function bindAppStore(
+  store: ReturnType<typeof createAppStore>,
+  appSocket: ApiAppServerSocket,
+) {
+  const configLock = new Mutex();
+  registerWebsocketListener(store, appSocket, configLock);
+
+  when(
+    () => store.isInitialized,
+    () => registerWebsocketConfigListener(store, appSocket, configLock),
+  );
+}
+
 /**
  * Function called when a prolink tools app connects to the websocket API
  */
@@ -109,14 +122,7 @@ export async function registerAppConnection(appSocket: ApiAppServerSocket) {
 
   internalStore.addAppConnection(conn);
 
-  // Setup IPC with the app itself
-  const configLock = new Mutex();
-  registerWebsocketListener(store, appSocket, configLock);
-
-  when(
-    () => store.isInitialized,
-    () => registerWebsocketConfigListener(store, appSocket, configLock),
-  );
+  bindAppStore(store, appSocket);
 
   // Init the app store in all existing clients. These clients will have
   // already been initialized from a prior connection, if they are still

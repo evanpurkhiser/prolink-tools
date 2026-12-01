@@ -75,49 +75,49 @@ const bootRoutine = new Routine([
 const playPairs = (s: AppStore) => {
   let beat = 0;
 
-  const atBeats = ([start, end]: [number, number?], fn: () => void) => {
-    if (beat === start || (end !== undefined && beat > start && beat <= end)) {
-      fn();
-    }
-  };
+  const cues: Array<[[number, number?], () => void]> = [
+    // First track loaded and playing
+    [[0], () => loadTrack(s, 2, {beatsUntilCue: 40})],
+    [[1, 48], () => incrementBeat(s, 2)],
+    [[1], () => markAsPlaying(s, 2)],
+
+    // Second track loaded and playing
+    [[16], () => loadTrack(s, 3, {beatsUntilCue: 33})],
+    [[24], () => setPitch(s, 3, 1.44)],
+    [[26], () => tapCue(s, 3)],
+    [[40, 84], () => incrementBeat(s, 3)],
+
+    // First track ending
+    [[46], () => updateState(s, 2, {isOnAir: false})],
+    [[48], () => updateState(s, 2, {playState: CDJStatus.PlayState.Cued})],
+    [[48], () => markAsPlaying(s, 3)],
+
+    // First track loading again after ending
+    [[52], () => loadTrack(s, 2, {beatsUntilCue: 33})],
+
+    [[60], () => setPitch(s, 3, 1.44)],
+    [[66], () => tapCue(s, 2)],
+    [[72, 84], () => incrementBeat(s, 2)],
+
+    // Second track ending
+    [[75], () => updateState(s, 3, {isOnAir: false})],
+    [[79], () => updateState(s, 3, {playState: CDJStatus.PlayState.Cued})],
+    [[79], () => markAsPlaying(s, 2)],
+  ];
 
   setInterval(() => {
-    // Dealy if 1st track sin't loaded immediately
     if (beat > 0 && s.devices.get(2)!.state === undefined) {
       return;
     }
-    // Delay if 2nd track isn't loaded by beat 22
     if (beat > 22 && s.devices.get(3)!.state === undefined) {
       return;
     }
 
-    // First track loaded and playing
-    atBeats([0], () => loadTrack(s, 2, {beatsUntilCue: 40}));
-    atBeats([1, 48], () => incrementBeat(s, 2));
-    atBeats([1], () => markAsPlaying(s, 2));
-
-    // Second track loaded and playing
-    atBeats([16], () => loadTrack(s, 3, {beatsUntilCue: 33}));
-    atBeats([24], () => setPitch(s, 3, 1.44));
-    atBeats([26], () => tapCue(s, 3));
-    atBeats([40, 84], () => incrementBeat(s, 3));
-
-    // First track ending
-    atBeats([46], () => updateState(s, 2, {isOnAir: false}));
-    atBeats([48], () => updateState(s, 2, {playState: CDJStatus.PlayState.Cued}));
-    atBeats([48], () => markAsPlaying(s, 3));
-
-    // First track loading again after ending
-    atBeats([52], () => loadTrack(s, 2, {beatsUntilCue: 33}));
-
-    atBeats([60], () => setPitch(s, 3, 1.44));
-    atBeats([66], () => tapCue(s, 2));
-    atBeats([72, 84], () => incrementBeat(s, 2));
-
-    // Second track ending
-    atBeats([75], () => updateState(s, 3, {isOnAir: false}));
-    atBeats([79], () => updateState(s, 3, {playState: CDJStatus.PlayState.Cued}));
-    atBeats([79], () => markAsPlaying(s, 2));
+    for (const [[start, end], cue] of cues) {
+      if (beat === start || (end !== undefined && beat > start && beat <= end)) {
+        cue();
+      }
+    }
 
     beat = beat === 79 ? 16 : beat + 1;
   }, ONE_BEAT);
