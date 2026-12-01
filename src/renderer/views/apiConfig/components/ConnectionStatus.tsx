@@ -8,15 +8,15 @@ interface Props {
   store: AppStore;
 }
 
-const ConnectionStatus = withStore(
-  observer(({store}: Props) => (
-    <Container>
-      <div>Connection State: {store.cloudApiState.connectionState}</div>
-      <div>API Version: {store.cloudApiState.version}</div>
-      <div>Latency: {store.cloudApiState.latency.toFixed(1)}ms</div>
-    </Container>
-  )),
-);
+const ObservedConnectionStatus = observer(({store}: Props) => (
+  <Container>
+    <div>Connection State: {store.cloudApiState.connectionState}</div>
+    <div>API Version: {store.cloudApiState.version}</div>
+    <div>Latency: {store.cloudApiState.latency.toFixed(1)}ms</div>
+  </Container>
+));
+
+const ConnectionStatus = withStore(ObservedConnectionStatus);
 
 // const colors = {
 //   [ConnectionState.Offline]: 'red',
