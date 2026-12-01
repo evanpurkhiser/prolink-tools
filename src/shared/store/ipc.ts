@@ -10,6 +10,7 @@ import {
 } from 'mobx';
 import type {IDisposer} from 'mobx-utils';
 import {deepObserve} from 'mobx-utils';
+import type {ModelSchema} from 'serializr';
 import {deserialize, serialize, update} from 'serializr';
 
 import {
@@ -108,6 +109,26 @@ function applyArrayChange(
   return false;
 }
 
+function applyObjectSchemaChange(target: unknown, change: IObjectDidChange) {
+  const constructor = target?.constructor as
+    | {serializeInfo?: ModelSchema<unknown>}
+    | undefined;
+  const schema = constructor?.serializeInfo;
+  if (
+    !schema ||
+    !isObservableObject(target) ||
+    (change.type !== 'add' && change.type !== 'update') ||
+    change.newValue === null ||
+    change.newValue === undefined
+  ) {
+    return false;
+  }
+
+  // oxlint-disable-next-line no-empty-function
+  update(schema, target, {[change.name]: change.newValue}, () => {});
+  return true;
+}
+
 /**
  * Apply serialized change objects to a store
  */
@@ -143,19 +164,7 @@ export const applyChanges = action(
     const mapChange = change as IMapDidChange;
     const arrChange = change as IArrayDidChange;
 
-    // We can update the target object if it has serializeInfo available
-    const serializeSchema = target?.constructor?.serializeInfo;
-
-    if (
-      serializeSchema &&
-      !model &&
-      isObservableObject(target) &&
-      (objChange.type === 'add' || objChange.type === 'update') &&
-      objChange.newValue !== null &&
-      objChange.newValue !== undefined
-    ) {
-      // oxlint-disable-next-line no-empty-function
-      update(serializeSchema, target, {[objChange.name]: getNewValue()}, () => {});
+    if (!model && applyObjectSchemaChange(target, objChange)) {
       return;
     }
 
@@ -191,6 +200,18 @@ type changeHandler = (change: SerializedChange) => void;
  * Function used to register to receive serialized updated from an observer
  */
 export type RegisterHandler = (key: string, receiver: changeHandler) => IDisposer;
+
+function getValueSerializer(
+  target: unknown,
+  path: string,
+  valueClass: {serializeInfo?: unknown} | undefined,
+  property: PropertyKey | undefined,
+): (value: unknown) => unknown {
+  const parentClass = getAtPath(target, path)?.constructor;
+  return valueClass?.serializeInfo
+    ? serialize
+    : (parentClass?.serializeInfo?.props?.[property as PropertyKey]?.serializer ?? toJS);
+}
 
 /**
  * Start observing the store (or some part of it) for changes.
@@ -230,10 +251,12 @@ export const observeStore = ({
       // mark the direct serializer class name for the value if we can
       serializedChange.serializerModel = anyChange.newValue?.constructor?.name;
 
-      const parentClass = getAtPath(target, path)?.constructor;
-      const serializer = anyChange.newValue?.constructor?.serializeInfo
-        ? serialize
-        : (parentClass?.serializeInfo?.props?.[anyChange.name]?.serializer ?? toJS);
+      const serializer = getValueSerializer(
+        target,
+        path,
+        anyChange.newValue?.constructor,
+        anyChange.name,
+      );
 
       anyChange.newValue = serializer(anyChange.newValue);
     }
@@ -246,10 +269,7 @@ export const observeStore = ({
       const valueClass = anyChange[field][0]?.constructor;
       serializedChange.serializerModel = valueClass?.name;
 
-      const parentClass = getAtPath(target, path)?.constructor;
-      const serializer = valueClass?.serializeInfo
-        ? serialize
-        : (parentClass?.serializeInfo?.props?.[anyChange.name]?.serializer ?? toJS);
+      const serializer = getValueSerializer(target, path, valueClass, anyChange.name);
 
       anyChange[field] = anyChange[field].map((value: any) => serializer(value));
     }
