@@ -132,9 +132,10 @@ function renderChangelog(changelogMd: string, {hideUnreleased = false}: Options 
 
   // Locate version headings
   const versionHeadingIndices = changeNodes
-    .map((node, i) =>
-      node.type === 'heading' && (node as HeadingNode).depth === 2 ? i : null,
-    )
+    .map((node, i) => {
+      const heading = node as HeadingNode;
+      return heading.type === 'heading' && heading.depth === 2 ? i : null;
+    })
     .filter(index => index !== null) as number[];
 
   // Get the closest current stable version. This takes into account
@@ -157,7 +158,8 @@ function renderChangelog(changelogMd: string, {hideUnreleased = false}: Options 
     const releaseNotesAst = changeNodes.slice(headingIndex + 1, nextHeading);
 
     const release = headingNode.children[0].children[0].value as string;
-    const date = (headingNode.children[1]?.value as string)?.slice(3);
+    const dateText = headingNode.children[1]?.value as string | undefined;
+    const date = dateText?.slice(3);
 
     const isUnreleaseRelease = release === 'Unreleased';
 
