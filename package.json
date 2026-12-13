@@ -25,7 +25,8 @@
     "dist": "electron-builder",
     "lint": "oxlint src/",
     "format": "oxfmt .",
-    "format:check": "oxfmt --check ."
+    "format:check": "oxfmt --check .",
+    "deploy-website": "cf deploy ./dist/website"
   },
   "dependencies": {
     "@babel/core": "^7.29.0",
@@ -148,6 +149,7 @@
     "@evanpurkhiser/oxc-config": "^0.28.0",
     "@types/history": "^4.7.11",
     "@types/webpack-dev-server": "^3.11.4",
+    "cf": "1.1.0",
     "electron": "^18.3.15",
     "electron-builder": "^23.6.0",
     "jest": "^26.0.1",

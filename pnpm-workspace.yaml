@@ -16,5 +16,6 @@ allowBuilds:
   electron-winstaller: true
   esbuild: true
   nodemon: true
+  workerd: true
 minimumReleaseAgeExclude:
   - '@evanpurkhiser/*'
